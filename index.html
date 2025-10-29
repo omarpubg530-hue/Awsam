@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اوسم العلق</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Tajawal', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #fda085 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      direction: rtl;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .container {
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+    
+    h1 {
+      color: white;
+      font-size: 3rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .image-wrapper {
+      position: relative;
+      display: inline-block;
+      margin: 30px 0;
+    }
+    
+    #mainImage {
+      width: 350px;
+      height: auto;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 5px solid rgba(255,255,255,0.3);
+    }
+    
+    #mainImage:hover {
+      transform: scale(1.05) rotate(2deg);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    }
+    
+    .hello-message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+    
+    .hello-animation {
+      animation: helloPop 1.5s ease-out;
+    }
+    
+    @keyframes helloPop {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+      }
+      50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.5);
+      }
+    }
+    
+    .account-info {
+      background: rgba(255,255,255,0.9);
+      padding: 25px 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      margin-top: 30px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    
+    .account-info:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+    
+    .account-info p {
+      font-size: 1.2rem;
+      color: #333;
+      margin: 10px 0;
+    }
+    
+    .account-info a {
+      color: #764ba2;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.3rem;
+      transition: all 0.3s ease;
+      display: inline-block;
+      margin-top: 10px;
+    }
+    
+    .account-info a:hover {
+      color: #f093fb;
+      transform: scale(1.1);
+    }
+    
+    .floating-shapes {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    .shape {
+      position: absolute;
+      opacity: 0.1;
+      animation: floatUp 8s ease-in-out infinite;
+    }
+    
+    @keyframes floatUp {
+      0% transform translateY(100vh) rotate(0deg);
+      100% transform translateY(-100px) rotate(360deg);
+    }
+    
+    .shape:nth-child(1) {
+      width: 80px;
+      height: 80px;
+      left: 10%;
+      animation-delay: 0s;
+      background: rgba(255,255,255,0.3);
+      border-radius: 50%;
+    }
+    
+    .shape:nth-child(2) {
+      width: 60px;
+      height: 60px;
+      right: 20%;
+      animation-delay: 2s;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+    }
+    
+    .shape:nth-child(3) {
+      width: 100px;
+      height: 100px;
+      left: 70%;
+      animation-delay: 4s;
+      background: rgba(255,255,255,0.25);
+      border-radius: 50%;
+    }
+    
+    .click-counter {
+      background: rgba(255,255,255,0.9);
+      padding: 10px 20px;
+      border-radius: 25px;
+      margin-top: 20px;
+      font-size: 1.1rem;
+      color: #333;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.7);
+      animation: rippleEffect 1s ease-out;
+      pointer-events: none;
+    }
+    
+    @keyframes rippleEffect {
+      0% {
+        width: 0;
+        height: 0;
+        opacity: 1;
+      }
+      100% {
+        width: 500px;
+        height: 500px;
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+  
+  <div class="container">
+    <h1>✨ دوس علي العرص عشان يتناك ✨</h1>
+    
+    <div class="image-wrapper">
+      <img id="mainImage" 
+           src="https://scontent.fcai19-11.fna.fbcdn.net/v/t1.6435-9/79374299_110164357423199_392926345596845483_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=fZhlDPetAWAQ7kNvwGIMId_&_nc_oc=AdlpmMYe_ZO4GhT3IptWnSYDrzAhAtuhhemHjRnI2gAW3knvBQk4mtAB0r4Mq3IG1ps&_nc_zt=23&_nc_ht=scontent.fcai19-11.fna&_nc_gid=xSNX-O6G8DgGq8WA4L-T6w&oh=00_Afclkk2Fqhr-3Z987VxUF_9ij3b6QND9wLSfIqU3pvChfg&oe=6929A340" 
+           alt="الصورة">
+      <div class="hello-message" id="helloMessage">اه براحة</div>
+    </div>
+    
+    <div class="click-counter">
+      عدد النقرات: <span id="clickCount">0</span> ❤️
+    </div>
+    
+    <div class="account-info">
+      <p>🌟 حساب العلق الرسمي 🌟</p>
+      <a href="https://www.facebook.com/YourProfile" target="_blank">
+        🔗 facebook.com/YourProfile
+      </a>
+    </div>
+  </div>
+  
+  <script>
+    let clickCount = 0;
+    const mainImage = document.getElementById('mainImage');
+    const helloMessage = document.getElementById('helloMessage');
+    const clickCountElement = document.getElementById('clickCount');
+    const imageWrapper = document.querySelector('.image-wrapper');
+    
+    mainImage.addEventListener('click', function(e) {
+      // تحديث العداد
+      clickCount++;
+      clickCountElement.textContent = clickCount;
+      
+      // إنشاء تأثير التموج
+      createRipple(e);
+      
+      // تشغيل أنيميشن مرحبا
+      helloMessage.classList.remove('hello-animation');
+      void helloMessage.offsetWidth;
+      helloMessage.classList.add('hello-animation');
+      
+      // تغيير لون الخلفية بشكل مؤقت
+      flashBackground();
+    });
+    
+    function createRipple(e) {
+      const ripple = document.createElement('div');
+      ripple.classList.add('ripple');
+      
+      const rect = imageWrapper.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      ripple.style.left = x - 250 + 'px';
+      ripple.style.top = y - 250 + 'px';
+      
+      imageWrapper.appendChild(ripple);
+      
+      setTimeout(() => {
+        ripple.remove();
+      }, 1000);
+    }
+    
+    function flashBackground() {
+      document.body.style.background = 'linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #96e6a1 75%, #d4fc79 100%)';
+      
+      setTimeout(() => {
+        document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #fda085 100%)';
+      }, 300);
+    }
+  </script>
+</body>
+</html>
